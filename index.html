@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="body" class="min-h-screen bg-gradient-to-r from-blue-500 to-sky-300 p-5">
+    <div class="container mx-auto max-w-7xl">
+        <h1 class="text-center text-white text-4xl font-bold mb-8">
+            Weather Forecast Dashboard
+        </h1>
+
+        <div id="error" class="hidden bg-red-100 text-red-700 p-4 rounded-lg mb-5"></div>
+
+        <!-- Main -->
+        <div class="grid lg:grid-cols-3 gap-6">
+
+            <!-- Search -->
+            <div class="search-box bg-white p-6 rounded-xl shadow-lg">
+
+                <h2 class="text-2xl font-semibold mb-4">Search Weather</h2>
+
+                <input type="text" id="cityInput" placeholder="Enter city name"
+                    class="w-full border border-gray-300 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <button id="searchBtn"
+                    class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition">
+                    Search
+                </button>
+
+                <p class="text-center my-4 text-gray-500">OR</p>
+
+                <button id="locationBtn"
+                    class="w-full bg-gray-700 text-white p-3 rounded-lg hover:bg-gray-800 transition">
+                    Use Current Location
+                </button>
+
+                <button id="toggleBtn"
+                    class="w-full bg-green-600 text-white p-3 rounded-lg hover:bg-green-700 transition mt-4">
+                    °C / °F
+                </button>
+
+                <!-- Recent Searches -->
+                <div class="mt-6">
+                    <h3 class="font-semibold mb-2">
+                        Recent Searches
+                    </h3>
+                    <select id="recentCities" class="w-full border border-gray-300 p-3 rounded-lg">
+                        <option value="">
+                            Select City
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Weather Details -->
+            <div class="weather-card lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 id="cityName" class="text-3xl font-bold">
+                            City Name
+                        </h2>
+                        <p id="date" class="text-gray-600 mt-1">
+                        </p>
+                    </div>
+                    <img id="weatherIcon" src="" alt="Weather Icon" class="w-24 h-24">
+                </div>
+
+                <!-- Weather Information -->
+                <div class="grid md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-blue-100 p-4 rounded-lg text-center">
+                        <h3 class="font-semibold">Temperature</h3>
+                        <p id="temperature" class="text-2xl font-bold mt-2">--</p>
+                    </div>
+                    <div class="bg-green-100 p-4 rounded-lg text-center">
+                        <h3 class="font-semibold">
+                            Humidity
+                        </h3>
+                        <p id="humidity" class="text-2xl font-bold mt-2">--</p>
+                    </div>
+
+                    <div class="bg-yellow-100 p-4 rounded-lg text-center">
+                        <h3 class="font-semibold">
+                            Wind Speed
+                        </h3>
+                        <p id="wind" class="text-2xl font-bold mt-2">--</p>
+                    </div>
+                    <div class="bg-purple-100 p-4 rounded-lg text-center">
+                        <h3 class="font-semibold">Condition</h3>
+                        <p id="condition" class="text-lg font-bold mt-2">--</p>
+                    </div>
+                </div>
+
+                <!-- Weather Alert -->
+                <div id="alertBox" class="hidden mt-5 p-4 rounded-lg font-semibold">
+                </div>
+            </div>
+        </div>
+
+        <!-- Forecast Section -->
+        <div class="mt-10">
+            <h2 class="text-3xl text-white font-bold mb-6">
+                5-Day Forecast
+            </h2>
+            <div id="forecastContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
