@@ -1,0 +1,51 @@
+body {
+    transition: all 0.5s ease;
+}
+
+/* Weather background classes */
+
+.sunny-bg {
+    background: linear-gradient(to right, #f6d365, #fda085);
+}
+
+.cloudy-bg {
+    background: linear-gradient(to right, #bdc3c7, #2c3e50);
+}
+
+.rainy-bg {
+    background: linear-gradient(to right, #4b79a1, #283e51);
+}
+
+.snow-bg {
+    background: linear-gradient(to right, #e6dada, #274046);
+}
+
+/* Forecast card hover effect */
+
+.forecast-card {
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Weather card hover effect */
+
+.weather-card {
+    transition: transform 0.3s ease;
+}
+
+.weather-card:hover {
+    transform: scale(1.02);
+}
+
+/* Search box hover effect */
+
+.search-box {
+    transition: transform 0.3s ease;
+}
+
+.search-box:hover {
+    transform: scale(1.02);
+}
